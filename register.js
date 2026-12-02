@@ -23,3 +23,17 @@ form.addEventListener("submit", (event) => {
   message.textContent =
     "The registration form is ready. Connect a backend to create accounts.";
 });
+
+document.querySelectorAll(".password-toggle").forEach((button) => {
+  button.addEventListener("click", () => {
+    const inputId = button.dataset.passwordTarget;
+    const passwordInput = document.getElementById(inputId);
+
+    if (!passwordInput) return;
+
+    const isHidden = passwordInput.type === "password";
+    passwordInput.type = isHidden ? "text" : "password";
+    button.textContent = isHidden ? "Hide" : "Show";
+    button.setAttribute("aria-pressed", String(isHidden));
+  });
+});
