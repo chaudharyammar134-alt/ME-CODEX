@@ -40,6 +40,15 @@
           autocomplete="new-password"
           required
         />
+         <button
+           class="password-toggle"
+           type="button"
+           data-password-target="password"
+           aria-controls="password"
+           aria-pressed="false">
+            Show
+        </button>
+        </div>
 
         <label for="confirm-password">Confirm password</label>
         <input
@@ -50,6 +59,18 @@
           autocomplete="new-password"
           required
         />
+         <button
+            class="password-toggle"
+            type="button"
+            data-password-target="confirm-password"
+            aria-controls="confirm-password"
+            aria-pressed="false"
+        >
+            Show
+        </button>
+        </div>
+
+
 
         <label class="terms" for="terms">
           <input id="terms" name="terms" type="checkbox" required />
