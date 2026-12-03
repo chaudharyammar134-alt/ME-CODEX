@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Create an account | CampusOS</title>
     <link rel="stylesheet" href="register.css" />
-    <script src="register.js" defer></script>
+    <script src="https://unpkg.com/@rive-app/webgl2@latest" defer></script>
+<script src="register.js" defer></script>
   </head>
   <body>
     <main class="card">
@@ -31,44 +32,50 @@
         <label for="student-id">Student ID</label>
         <input id="student-id" name="studentId" autocomplete="off" required />
 
-        <label for="password">Password</label>
-        <input
-          id="password"
-          name="password"
-          type="password"
-          minlength="8"
-          autocomplete="new-password"
-          required
-        />
-         <button
-           class="password-toggle"
-           type="button"
-           data-password-target="password"
-           aria-controls="password"
-           aria-pressed="false">
-            Show
-        </button>
-        </div>
+      
+     <label for="password">Password</label>
+<div class="password-field">
+  <input
+    id="password"
+    name="password"
+    type="password"
+    minlength="8"
+    autocomplete="new-password"
+    required
+  />
+  <button
+    class="password-toggle"
+    type="button"
+    data-password-target="password"
+    aria-label="Show password"
+    aria-controls="password"
+    aria-pressed="false"
+  >
+    <canvas class="password-eye" width="64" height="64" tabindex="-1" aria-hidden="true"></canvas>
+  </button>
+</div>
 
-        <label for="confirm-password">Confirm password</label>
-        <input
-          id="confirm-password"
-          name="confirmPassword"
-          type="password"
-          minlength="8"
-          autocomplete="new-password"
-          required
-        />
-         <button
-            class="password-toggle"
-            type="button"
-            data-password-target="confirm-password"
-            aria-controls="confirm-password"
-            aria-pressed="false"
-        >
-            Show
-        </button>
-        </div>
+<label for="confirm-password">Confirm password</label>
+<div class="password-field">
+  <input
+    id="confirm-password"
+    name="confirmPassword"
+    type="password"
+    minlength="8"
+    autocomplete="new-password"
+    required
+  />
+  <button
+    class="password-toggle"
+    type="button"
+    data-password-target="confirm-password"
+    aria-label="Show password"
+    aria-controls="confirm-password"
+    aria-pressed="false"
+  >
+    <canvas class="password-eye" width="64" height="64" tabindex="-1" aria-hidden="true"></canvas>
+  </button>
+</div>
 
 
 

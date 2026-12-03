@@ -24,16 +24,49 @@ form.addEventListener("submit", (event) => {
     "The registration form is ready. Connect a backend to create accounts.";
 });
 
+const eyeStateMachine = "State Machine";
+
 document.querySelectorAll(".password-toggle").forEach((button) => {
+  const passwordInput = document.getElementById(
+    button.dataset.passwordTarget
+  );
+  const canvas = button.querySelector(".password-eye");
+  let isOpenInput = null;
+
+  if (window.rive && canvas) {
+    const eyeAnimation = new window.rive.Rive({
+      src: "assets/password-eye.riv",
+      canvas,
+      stateMachine: eyeStateMachine,
+      autoplay: true,
+      tabIndex: -1,
+      onLoad: () => {
+        eyeAnimation.resizeDrawingSurfaceToCanvas();
+
+        const inputs =
+          eyeAnimation.stateMachineInputs(eyeStateMachine) || [];
+
+        isOpenInput = inputs.find((input) => input.name === "isOpen");
+
+        if (isOpenInput) {
+          isOpenInput.value = passwordInput.type === "text";
+        }
+      },
+    });
+  }
+
   button.addEventListener("click", () => {
-    const inputId = button.dataset.passwordTarget;
-    const passwordInput = document.getElementById(inputId);
+    const isShowing = passwordInput.type === "password";
 
-    if (!passwordInput) return;
+    passwordInput.type = isShowing ? "text" : "password";
+    button.setAttribute(
+      "aria-label",
+      isShowing ? "Hide password" : "Show password"
+    );
+    button.setAttribute("aria-pressed", String(isShowing));
 
-    const isHidden = passwordInput.type === "password";
-    passwordInput.type = isHidden ? "text" : "password";
-    button.textContent = isHidden ? "Hide" : "Show";
-    button.setAttribute("aria-pressed", String(isHidden));
+    if (isOpenInput) {
+      isOpenInput.value = isShowing;
+    }
   });
 });
