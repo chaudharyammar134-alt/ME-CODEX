@@ -132,18 +132,72 @@ button:hover {
   
 }
 .password-field {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  position: relative;
 }
 
 .password-field input {
-  flex: 1;
-  min-width: 0;
+  padding-right: 48px;
 }
 
 .password-toggle {
-  flex: 0 0 auto;
-  padding: 8px 12px;
-  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  place-items: center;
+  transform: translateY(-50%);
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+}
+
+.password-toggle:hover {
+  background: #ffffff;
+}
+
+.password-toggle:focus-visible {
+  outline: 3px solid #ffffff;
+}
+
+.password-eye {
+  display: block;
+  width: 30px;
+  height: 24px;
+  pointer-events: none;
+  filter: saturate(0.2) brightness(1.15) contrast(1.12);
+}
+
+.eye-outline,
+.eye-lashes,
+.eye-slash {
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.eye-outline {
+  fill: #f9f9f9;
+  stroke-width: 2.7;
+}
+
+.eye-lashes {
+  fill: none;
+  stroke-width: 1.8;
+}
+
+.eye-pupil {
+  fill: color var(--eye-pupil-color, #19263c);
+}
+
+.eye-slash {
+  fill: none;
+  stroke-width: 2.2;
+  transition: opacity 0.16s ease;
+}
+
+.password-toggle[aria-pressed="true"] .eye-slash {
+  opacity: 0;
 }
